@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ola Interface</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- HUD TOP BAR -->
+  <div id="hud">
+    <div id="hud-logo">💰 OLA</div>
+    <div id="hud-center">
+      <span id="hud-action">Idle</span>
+    </div>
+    <div id="hud-status">
+      <span id="status-dot" class="dot offline"></span>
+      <span id="status-label">Connecting…</span>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <!-- WORLD MAP -->
+    <div id="world">
+      <!-- City grid background (drawn in CSS) -->
+      <div id="map-grid"></div>
+
+      <!-- STATIONS -->
+      <div class="station" id="st-command" data-station="command" style="left:44%;top:40%">
+        <div class="station-zone"></div>
+        <div class="station-icon">⚡</div>
+        <div class="station-label">Command</div>
+      </div>
+
+      <div class="station" id="st-memory" data-station="memory" style="left:12%;top:38%">
+        <div class="station-zone"></div>
+        <div class="station-icon">🧠</div>
+        <div class="station-label">Memory Palace</div>
+      </div>
+
+      <div class="station" id="st-antenna" data-station="antenna" style="left:44%;top:8%">
+        <div class="station-zone"></div>
+        <div class="station-icon">📡</div>
+        <div class="station-label">Web Intel</div>
+      </div>
+
+      <div class="station" id="st-terminal" data-station="terminal" style="left:44%;top:72%">
+        <div class="station-zone"></div>
+        <div class="station-icon">💻</div>
+        <div class="station-label">Terminal</div>
+      </div>
+
+      <div class="station" id="st-scholar" data-station="scholar" style="left:14%;top:10%">
+        <div class="station-zone"></div>
+        <div class="station-icon">📚</div>
+        <div class="station-label">Scholar</div>
+      </div>
+
+      <div class="station" id="st-coach" data-station="coach" style="left:72%;top:10%">
+        <div class="station-zone"></div>
+        <div class="station-icon">🎯</div>
+        <div class="station-label">Coach</div>
+      </div>
+
+      <div class="station" id="st-grind" data-station="grind" style="left:12%;top:68%">
+        <div class="station-zone"></div>
+        <div class="station-icon">💪</div>
+        <div class="station-label">Grind</div>
+      </div>
+
+      <div class="station" id="st-stack" data-station="stack" style="left:72%;top:68%">
+        <div class="station-zone"></div>
+        <div class="station-icon">💹</div>
+        <div class="station-label">Stack</div>
+      </div>
+
+      <div class="station" id="st-pen" data-station="pen" style="left:80%;top:38%">
+        <div class="station-zone"></div>
+        <div class="station-icon">✍️</div>
+        <div class="station-label">Pen</div>
+      </div>
+
+      <div class="station" id="st-bookshelf" data-station="bookshelf" style="left:26%;top:14%">
+        <div class="station-zone"></div>
+        <div class="station-icon">📖</div>
+        <div class="station-label">Files</div>
+      </div>
+
+      <!-- PATH TRAIL -->
+      <canvas id="path-canvas"></canvas>
+
+      <!-- OLA CHARACTER -->
+      <div id="ola-char">
+        <div id="plumbob-wrap">
+          <div class="plumbob gold"></div>
+        </div>
+        <svg id="ola-svg" viewBox="-20 -30 40 55" xmlns="http://www.w3.org/2000/svg" width="52" height="72">
+          <!-- Shadow -->
+          <ellipse cx="0" cy="22" rx="13" ry="5" fill="rgba(0,0,0,0.35)"/>
+          <!-- Long hair (top-down slightly angled) -->
+          <ellipse cx="0" cy="-12" rx="13" ry="15" fill="#0a0a0a"/>
+          <rect x="-13" y="-12" width="5" height="30" rx="3" fill="#0a0a0a"/>
+          <rect x="8" y="-12" width="5" height="30" rx="3" fill="#0a0a0a"/>
+          <!-- Face -->
+          <circle cx="0" cy="-8" r="10" fill="#8B5E3C"/>
+          <!-- Eyes -->
+          <circle cx="-3.5" cy="-9" r="1.8" fill="#1a0800"/>
+          <circle cx="3.5" cy="-9" r="1.8" fill="#1a0800"/>
+          <!-- Nose -->
+          <circle cx="0" cy="-5" r="1" fill="#6b3a1f"/>
+          <!-- Lips -->
+          <path d="M-3 -2 Q0 0 3 -2" stroke="#5a2e10" stroke-width="1.2" fill="none"/>
+          <!-- Earrings -->
+          <polygon points="-13,-8 -11,-11 -9,-8 -11,-5" fill="#f5c518" opacity="0.9"/>
+          <polygon points="9,-8 11,-11 13,-8 11,-5" fill="#f5c518" opacity="0.9"/>
+          <!-- Body -->
+          <rect x="-9" y="2" width="18" height="17" rx="3" fill="#111"/>
+          <!-- Left arm -->
+          <rect id="arm-l" x="-15" y="3" width="7" height="11" rx="3" fill="#8B5E3C" transform-origin="-11 3"/>
+          <!-- Right arm -->
+          <rect id="arm-r" x="8" y="3" width="7" height="11" rx="3" fill="#8B5E3C" transform-origin="11 3"/>
+          <!-- Left leg -->
+          <rect id="leg-l" x="-7" y="18" width="6" height="12" rx="3" fill="#1a1a2e" transform-origin="-4 18"/>
+          <!-- Right leg -->
+          <rect id="leg-r" x="1" y="18" width="6" height="12" rx="3" fill="#1a1a2e" transform-origin="4 18"/>
+        </svg>
+        <!-- Speech bubble -->
+        <div id="speech-bubble" class="hidden">
+          <span id="speech-text"></span>
+        </div>
+        <!-- Thought bubble (while processing) -->
+        <div id="thought-dots" class="hidden">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- MINI MAP -->
+      <div id="minimap">
+        <div id="minimap-label">MAP</div>
+        <canvas id="minimap-canvas" width="110" height="80"></canvas>
+      </div>
+
+      <!-- WANTED STARS (mood) -->
+      <div id="mood-bar">
+        <span id="mood-icon">😎</span>
+        <span id="mood-text">Confident</span>
+      </div>
+    </div><!-- /world -->
+
+    <!-- CHAT PANEL -->
+    <div id="chat-panel">
+      <div id="chat-header">
+        <div id="chat-avatar-wrap">
+          <svg viewBox="-15 -20 30 40" width="32" height="42" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="0" cy="-6" rx="10" ry="12" fill="#0a0a0a"/>
+            <circle cx="0" cy="-6" r="8" fill="#8B5E3C"/>
+            <rect x="-7" y="4" width="14" height="14" rx="3" fill="#111"/>
+          </svg>
+        </div>
+        <div>
+          <div id="chat-name">Ola</div>
+          <div id="chat-sub">Orchestrator · <span id="ola-location">Command</span></div>
+        </div>
+      </div>
+
+      <div id="messages"></div>
+
+      <div id="activity-log">
+        <div id="activity-title">Activity</div>
+        <div id="activity-feed"></div>
+      </div>
+
+      <!-- File attachment preview -->
+      <div id="file-preview" class="hidden">
+        <div id="file-preview-inner">
+          <span id="file-icon">📎</span>
+          <span id="file-name"></span>
+          <button id="file-remove">✕</button>
+        </div>
+      </div>
+
+      <div id="input-wrap">
+        <label id="upload-btn" title="Attach file, image or video">
+          <input type="file" id="file-input" accept="image/*,video/*,.pdf,.docx,.txt,.md,.csv" style="display:none"/>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </label>
+        <input id="chat-input" type="text" placeholder="Talk to Ola…" autocomplete="off"/>
+        <button id="send-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drag & drop overlay -->
+      <div id="drop-zone" class="hidden">
+        <div id="drop-inner">📎 Drop file here</div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- AGENT CARDS -->
+  <div id="agent-cards">
+    <div class="acard active" id="acard-ola">
+      <div class="acard-dot gold"></div>
+      <div class="acard-name">Ola <span>Orchestrator</span></div>
+      <div class="acard-status" id="astatus-ola">● ACTIVE</div>
+    </div>
+    <div class="acard" id="acard-scholar">
+      <div class="acard-dot teal"></div>
+      <div class="acard-name">Scholar <span>Academic</span></div>
+      <div class="acard-status" id="astatus-scholar">○ Idle</div>
+    </div>
+    <div class="acard" id="acard-coach">
+      <div class="acard-dot blue"></div>
+      <div class="acard-name">Coach <span>Career</span></div>
+      <div class="acard-status" id="astatus-coach">○ Idle</div>
+    </div>
+    <div class="acard" id="acard-grind">
+      <div class="acard-dot green"></div>
+      <div class="acard-name">Grind <span>Health</span></div>
+      <div class="acard-status" id="astatus-grind">○ Idle</div>
+    </div>
+    <div class="acard" id="acard-stack">
+      <div class="acard-dot yellow"></div>
+      <div class="acard-name">Stack <span>Wealth</span></div>
+      <div class="acard-status" id="astatus-stack">○ Idle</div>
+    </div>
+    <div class="acard" id="acard-pen">
+      <div class="acard-dot purple"></div>
+      <div class="acard-name">Pen <span>Content</span></div>
+      <div class="acard-status" id="astatus-pen">○ Idle</div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
