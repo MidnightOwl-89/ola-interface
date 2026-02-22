@@ -1,4 +1,7 @@
 import express from 'express';
+import { readFileSync as _rfs } from 'fs';
+try { const e=_rfs('.env','utf8').split('
+'); e.forEach(l=>{ const [k,...v]=l.split('='); if(k&&v.length) process.env[k.trim()]=v.join('=').trim(); }); } catch {}
 import { createServer } from 'http';
 import { WebSocketServer } from 'ws';
 import { fileURLToPath } from 'url';
